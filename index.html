@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Friendship Day!</title>
+    <style>
+        /* Modern Reset and Smooth Background */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Interactive Floating Hearts Deco Background */
+        .hearts-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            display: block;
+            list-style: none;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 107, 107, 0.3);
+            animation: floatUp 15s linear infinite;
+            bottom: -150px;
+            border-radius: 50%;
+        }
+
+        /* Interactive Glassmorphism Card Frame */
+        .card-container {
+            position: relative;
+            z-index: 10;
+            perspective: 1000px;
+        }
+
+        .card {
+            width: 380px;
+            padding: 40px 30px;
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 24px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+            text-align: center;
+            transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.5s ease;
+            transform-style: preserve-3d;
+        }
+
+        .card:hover {
+            transform: translateY(-10px) rotateX(5deg) rotateY(5deg);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Badge Icon Styles */
+        .icon-wrapper {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 25px auto;
+            box-shadow: 0 8px 16px rgba(255, 107, 107, 0.3);
+            font-size: 35px;
+            color: #fff;
+            animation: pulse 2s infinite;
+        }
+
+        /* Typography */
+        h1 {
+            font-size: 1.8rem;
+            color: #2d3436;
+            margin-bottom: 15px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        p {
+            font-size: 1rem;
+            color: #636e72;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        /* Dynamic CSS Button Overlay */
+        .btn-wish {
+            display: inline-block;
+            padding: 12px 35px;
+            background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+            color: #ffffff;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            box-shadow: 0 6px 20px rgba(108, 92, 231, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            outline: none;
+        }
+
+        .btn-wish:hover {
+            background: linear-gradient(135deg, #a29bfe, #6c5ce7);
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(108, 92, 231, 0.45);
+        }
+
+        /* Interactive Pop-up / Hidden Wish Alert Style Override */
+        .alert-box {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 12px;
+            border-left: 5px solid #6c5ce7;
+            color: #2d3436;
+            font-size: 0.95rem;
+            font-style: italic;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        /* Animations Config */
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+                border-radius: 0;
+            }
+            100% {
+                transform: translateY(-1000px) rotate(720deg);
+                opacity: 0;
+                border-radius: 50%;
+            }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Dynamic Animated Background Layers -->
+    <ul class="hearts-bg">
+        <li class="heart" style="left: 10%; width: 30px; height: 30px; animation-delay: 0s;"></li>
+        <li class="heart" style="left: 25%; width: 15px; height: 15px; animation-delay: 2s; animation-duration: 12s;"></li>
+        <li class="heart" style="left: 70%; width: 20px; height: 20px; animation-delay: 4s;"></li>
+        <li class="heart" style="left: 85%; width: 35px; height: 35px; animation-delay: 0s; animation-duration: 18s;"></li>
+        <li class="heart" style="left: 40%; width: 25px; height: 25px; animation-delay: 6s; animation-duration: 14s;"></li>
+    </ul>
+
+    <!-- Main Card Body Container -->
+    <div class="card-container">
+        <div class="card" id="mainCard">
+            <div class="icon-wrapper">🌸</div>
+            <h1>Happy Friendship Day!</h1>
+            <p>Thank you for being my safe place, my biggest cheerleader, and my favorite person to make memories with.🫶</p>
+            
+            <button class="btn-wish" onclick="revealMessage()">Reveal Secret Note</button>
+            
+            <!-- JavaScript Triggered Secret Text Block -->
+            <div class="alert-box" id="secretNote">
+                "No matter where life takes us, our friendship will always have a special place in my heart." ✨🌟
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive JavaScript Layer -->
+    <script>
+        function revealMessage() {
+            var note = document.getElementById("secretNote");
+            var button = document.querySelector(".btn-wish");
+            
+            if (note.style.display === "block") {
+                note.style.display = "none";
+                button.textContent = "Reveal Secret Note✨";
+            } else {
+                note.style.display = "block";
+                button.textContent = "Close Note🫶";
+            }
+        }
+    </script>
+</body>
+</html>
